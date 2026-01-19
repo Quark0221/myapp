@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 关键：禁止用户缩放，适配刘海屏 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Luna | 梦境架构师</title>
+    
+    <!-- PWA 配置文件 -->
+    <link rel="manifest" href="manifest.json" />
+    
+    <!-- iOS 专用：开启全屏模式 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    
+    <!-- iOS 专用：修改状态栏颜色 (可选 default, black, black-translucent) -->
+    <!-- black-translucent 可以让内容渗透到状态栏（刘海区域）下方，实现真正的沉浸式 -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <!-- iOS 专用：App 标题 -->
+    <meta name="apple-mobile-web-app-title" content="Luna Sleep" />
+    
+    <!-- iOS 专用：桌面图标 -->
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3094/3094371.png" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DynaPuff:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --indigo-primary: #6366f1;
+        --bg-main: #f8fafc;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+        margin: 0;
+        min-height: 100vh;
+        /* 禁止 iOS 浏览器的上下拉橡皮筋回弹效果，防止露出底色 */
+        overscroll-behavior-y: none;
+        /* 禁止长按弹出菜单（可选，让它更像 App） */
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+      }
+      .font-fun { font-family: 'DynaPuff', cursive; }
+
+      .star-container {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(180deg, #fdf2f8 0%, #eef2ff 100%);
+      }
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle var(--duration) ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.1; transform: scale(0.6); }
+        50% { opacity: 0.8; transform: scale(1.1); }
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 2.5rem;
+      }
+
+      .nav-blur {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      
+      /* 适配安全区域：padding top 给刘海，padding bottom 给底部横条 */
+      .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+      .safe-pt { padding-top: env(safe-area-inset-top); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="star-container" id="stars"></div>
+    <div id="root" class="relative z-10"></div>
+    <script>
+      const container = document.getElementById('stars');
+      for(let i=0; i<30; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+        container.appendChild(star);
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
